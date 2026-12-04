@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản trị hệ thống - Camera Pro Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+
+  <!-- Thanh điều hướng Admin -->
+  <nav class="bg-slate-900 border-b border-slate-800 px-6 py-4 flex justify-between items-center sticky top-0 z-10">
+    <div class="flex items-center gap-3">
+      <span class="text-xl font-bold text-red-500">CAMERA PRO</span>
+      <span class="text-xs bg-red-600/20 text-red-400 border border-red-500/30 px-2.5 py-0.5 rounded-full font-medium">ADMIN PANEL</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <a href="index.html" class="text-sm text-slate-400 hover:text-white">Xem trang bán hàng</a>
+      <button id="btn-logout" class="bg-slate-800 hover:bg-red-600 text-sm px-4 py-2 rounded-lg transition">Đăng xuất</button>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto p-6 space-y-8">
+
+    <!-- Thống kê nhanh -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-slate-900 p-6 rounded-xl border border-slate-800">
+        <p class="text-sm text-slate-400">Tổng sản phẩm</p>
+        <p id="stat-products" class="text-3xl font-bold text-white mt-1">0</p>
+      </div>
+      <div class="bg-slate-900 p-6 rounded-xl border border-slate-800">
+        <p class="text-sm text-slate-400">Tổng đơn hàng</p>
+        <p id="stat-orders" class="text-3xl font-bold text-amber-400 mt-1">0</p>
+      </div>
+      <div class="bg-slate-900 p-6 rounded-xl border border-slate-800">
+        <p class="text-sm text-slate-400">Doanh thu (Đơn hoàn thành)</p>
+        <p id="stat-revenue" class="text-3xl font-bold text-emerald-400 mt-1">0 ₫</p>
+      </div>
+    </div>
+
+    <!-- Khu vực Quản lý Sản phẩm -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Form Thêm Camera -->
+      <div class="bg-slate-900 p-6 rounded-xl border border-slate-800 h-fit">
+        <h2 class="text-lg font-bold text-red-400 mb-4">+ Thêm Camera Mới</h2>
+        <form id="add-product-form" class="space-y-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Tên sản phẩm</label>
+            <input type="text" id="prod-name" placeholder="VD: Sony Alpha A7 IV" required class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:border-red-500 focus:outline-none">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Thương hiệu</label>
+              <select id="prod-brand" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:border-red-500 focus:outline-none">
+                <option value="Sony">Sony</option>
+                <option value="TP-Link">TP-Link</option>
+                <option value="Canon">Canon</option>
+                <option value="Nikon">Nikon</option>
+                <option value="Fujifilm">Fujifilm</option>
+                <option value="Hikvision">Hikvision</option>
+                <option value="Ezviz">Ezviz</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Loại</label>
+              <select id="prod-category" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:border-red-500 focus:outline-none">
+                <option value="Máy ảnh Mirrorless">Máy ảnh Mirrorless</option>
+                <option value="Máy ảnh DSLR">Máy ảnh DSLR</option>
+                <option value="Camera An Ninh">Camera An Ninh</option>
+                <option value="Action Cam">Action Cam</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Giá bán (VNĐ)</label>
+              <input type="number" id="prod-price" placeholder="54990000" required class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:border-red-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Số lượng kho</label>
+              <input type="number" id="prod-stock" value="10" required class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:border-red-500 focus:outline-none">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Link hình ảnh (URL)</label>
+            <input type="url" id="prod-image" placeholder="https://..." required class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:border-red-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Thông số nổi bật</label>
+            <textarea id="prod-specs" rows="2" placeholder="VD: Cảm biến Full-Frame 33MP, Quay 4K 60p..." required class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:border-red-500 focus:outline-none"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-red-600 hover:bg-red-700 py-2.5 rounded-lg font-semibold text-sm transition">Lưu sản phẩm</button>
+        </form>
+      </div>
+
+      <!-- Danh sách Camera hiện có -->
+      <div class="lg:col-span-2 bg-slate-900 p-6 rounded-xl border border-slate-800">
+        <h2 class="text-lg font-bold text-white mb-4">Danh sách Camera trong kho</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-xs text-slate-400 uppercase">
+                <th class="py-3 px-2">Sản phẩm</th>
+                <th class="py-3 px-2">Hãng / Loại</th>
+                <th class="py-3 px-2">Giá bán</th>
+                <th class="py-3 px-2">Kho</th>
+                <th class="py-3 px-2 text-right">Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="admin-product-list" class="divide-y divide-slate-800 text-sm">
+              <!-- Dữ liệu JS sẽ đổ vào đây -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Khu vực Quản lý Đơn hàng -->
+    <div class="bg-slate-900 p-6 rounded-xl border border-slate-800">
+      <h2 class="text-lg font-bold text-white mb-4">Danh sách Đơn đặt hàng</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 text-xs text-slate-400 uppercase">
+              <th class="py-3 px-2">Khách hàng</th>
+              <th class="py-3 px-2">Sản phẩm đặt</th>
+              <th class="py-3 px-2">Tổng tiền</th>
+              <th class="py-3 px-2">Trạng thái</th>
+              <th class="py-3 px-2 text-right">Cập nhật trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="admin-order-list" class="divide-y divide-slate-800 text-sm">
+            <!-- Dữ liệu đơn hàng sẽ đổ vào đây -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>
